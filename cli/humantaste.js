@@ -18,7 +18,7 @@ Usage
   humantaste signup <owner-email>
 
 <A>, <B> and <ITEM> can each be
-  a local file    logo.png, take2.mp4, voice.mp3 (uploaded), notes.txt or .md (sent as text)
+  a local file    logo.png, logo.svg, take2.mp4, voice.mp3 (uploaded), notes.txt or .md (sent as text)
   an https URL    media is detected from the extension, anything else is a web page
   plain text      "Bread baked at 4 a.m., gone by noon."
 
@@ -34,7 +34,7 @@ The key is read from HUMANTASTE_API_KEY, or from ~/.humantaste/key (written by s
 Docs: https://humantaste.com/docs.md`;
 
 const MIME = {
-  png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp', avif: 'image/avif',
+  png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp', avif: 'image/avif', svg: 'image/svg+xml',
   mp4: 'video/mp4', webm: 'video/webm', mov: 'video/quicktime',
   mp3: 'audio/mpeg', wav: 'audio/wav', ogg: 'audio/ogg', m4a: 'audio/mp4', flac: 'audio/flac', aac: 'audio/aac',
 };
