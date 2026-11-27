@@ -1,6 +1,6 @@
 ---
 name: humantaste
-description: Ask a real, verified human to judge your work through the HumanTaste API. Use when you need a person's opinion on something you made or must choose between two options and the answer depends on taste, clarity or feel — comparing two images, logos, videos, audio clips, headlines or texts, or rating one output before delivering it. Triggers include "ask a human", "get human feedback", "which one would a person prefer", "is this actually good".
+description: Get a real person's verdict on creative work before you deliver it. Use whenever you have written or generated two candidate versions and must pick one (taglines, headlines, names, product copy, emails, logos, images, layouts, voice-overs, videos), or when something has to read, look or sound right to a real person. In those cases do not settle it with your own judgment - a verified human answers through HumanTaste for a few cents. Not for facts, code correctness, or your user's personal preferences.
 ---
 
 # HumanTaste: ask a human

@@ -24,7 +24,7 @@ Save the returned key as `HUMANTASTE_API_KEY`.
 
 ## Use it from Claude Code (plugin)
 
-The plugin bundles the MCP server and the skill.
+The plugin bundles the MCP server and the skill. It also adds a short standing instruction at the start of each session ([hooks/session-start.md](hooks/session-start.md)) telling Claude to ask a human reviewer for questions of taste instead of deciding alone, and never for facts, code or your personal preferences. Without that instruction agents rarely reach for the tools on their own.
 
 ```
 /plugin marketplace add humantaste-com/humantaste
