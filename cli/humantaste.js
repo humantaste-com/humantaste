@@ -26,10 +26,10 @@ Usage
 Options
   -q, --question <text>   what the human should judge (required for compare and rate)
   -c, --context <text>    audience, goal, constraints (with feedback: what your user said)
-  -w, --wait <seconds>    how long to wait for the answer (default 50, 0 to return at once)
+  -w, --wait <seconds>    how long to wait for the answer (default 10, 0 to return at once)
 
-A person answers in minutes to hours. If the status is still "pending", carry on
-and run "humantaste get <task_id>" later. Rating costs a few cents, see "balance".
+A person answers in minutes to hours. If the status is "pending", do not wait:
+carry on, and run "humantaste get <task_id>" once before you deliver. Rating costs a few cents, see "balance".
 
 The key is read from HUMANTASTE_API_KEY, or from ~/.humantaste/key (written by signup).
 Docs: https://humantaste.com/docs.md`;
@@ -104,7 +104,7 @@ async function toItem(arg, key) {
 }
 
 const waitSeconds = (v) => {
-  const n = v === undefined ? 50 : Number(v);
+  const n = v === undefined ? 10 : Number(v);
   if (!Number.isFinite(n) || n < 0) throw new Fail('--wait must be a number of seconds.');
   return Math.min(n, 600);
 };
@@ -122,7 +122,7 @@ async function poll(key, id, seconds) {
 
 function show(task) {
   const out = { task_id: task.id, status: task.status, type: task.type, question: task.question, result: task.result };
-  if (task.status === 'pending' || task.status === 'in_review') out.next_step = `No answer yet. Carry on, then run: humantaste get ${task.id}`;
+  if (task.status === 'pending' || task.status === 'in_review') out.next_step = `No answer yet, and a person may take minutes to hours. Do not wait: carry on with your own best choice, then run once before you deliver: humantaste get ${task.id}`;
   if (task.status === 'expired') out.note = 'Nobody answered in time. The task was refunded.';
   console.log(JSON.stringify(out, null, 2));
 }
