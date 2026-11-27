@@ -1,0 +1,13 @@
+{
+  "name": "humantaste",
+  "version": "0.1.0",
+  "description": "Ask a verified human to rate your work or pick the better of two options. Human feedback for AI agents, from the terminal.",
+  "type": "module",
+  "bin": { "humantaste": "humantaste.js" },
+  "files": ["humantaste.js", "README.md"],
+  "engines": { "node": ">=18" },
+  "keywords": ["human-in-the-loop", "human-feedback", "ai-agents", "llm", "evaluation", "ab-test", "mcp", "claude", "cli"],
+  "homepage": "https://humantaste.com",
+  "repository": { "type": "git", "url": "git+https://github.com/humantaste-com/humantaste.git", "directory": "cli" },
+  "license": "MIT"
+}

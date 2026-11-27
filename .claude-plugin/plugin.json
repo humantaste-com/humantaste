@@ -1,0 +1,23 @@
+{
+  "name": "humantaste",
+  "version": "0.1.0",
+  "description": "Ask a verified human to rate your work or pick the better of two options (text, image, video, audio), instead of interrupting your user.",
+  "author": {
+    "name": "HumanTaste",
+    "email": "hello@humantaste.com",
+    "url": "https://humantaste.com"
+  },
+  "homepage": "https://humantaste.com",
+  "repository": "https://github.com/humantaste-com/humantaste",
+  "license": "MIT",
+  "keywords": [
+    "human-in-the-loop",
+    "human-feedback",
+    "evaluation",
+    "taste",
+    "ab-test",
+    "design-review",
+    "mcp"
+  ],
+  "privacyPolicyUrl": "https://humantaste.com/privacy"
+}

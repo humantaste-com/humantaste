@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "humantaste": {
+      "type": "http",
+      "url": "https://humantaste.com/mcp",
+      "headers": { "Authorization": "Bearer ${HUMANTASTE_API_KEY}" }
+    }
+  }
+}

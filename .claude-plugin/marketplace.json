@@ -1,0 +1,12 @@
+{
+  "name": "humantaste",
+  "owner": { "name": "HumanTaste", "email": "hello@humantaste.com" },
+  "metadata": { "description": "Human feedback for AI agents." },
+  "plugins": [
+    {
+      "name": "humantaste",
+      "source": "./",
+      "description": "Ask a verified human to rate your work or pick the better of two options, instead of interrupting your user."
+    }
+  ]
+}
