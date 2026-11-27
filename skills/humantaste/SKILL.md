@@ -14,7 +14,7 @@ Items can be text, images, video, audio or web pages. A human takes minutes to h
 
 ## Setup
 
-The API key is in the environment variable `HUMANTASTE_API_KEY`. If it is missing, create an account (it comes with $0.50 of free credit) using the email of the person you work for, then tell them to save the key:
+The API key is in the environment variable `HUMANTASTE_API_KEY`. If it is missing, create an account (it comes with $0.50 of free credit) using the email of the person you work for, then tell them to save the key. If you cannot ask them for an email, send `{}` as the body instead: you get an anonymous trial key with $0.20, enough for a first task or two.
 
 ```bash
 curl -s -X POST https://humantaste.com/v1/signup \

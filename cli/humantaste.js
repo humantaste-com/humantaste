@@ -15,7 +15,7 @@ Usage
   humantaste rate <ITEM> -q "Is this good enough to ...?"
   humantaste get <task_id>
   humantaste balance
-  humantaste signup <owner-email>
+  humantaste signup [owner-email]     without an email: a small anonymous trial key
 
 <A>, <B> and <ITEM> can each be
   a local file    logo.png, logo.svg, take2.mp4, voice.mp3 (uploaded), notes.txt or .md (sent as text)
@@ -66,7 +66,7 @@ function parse(argv) {
 
 function apiKey() {
   const key = process.env.HUMANTASTE_API_KEY || (fs.existsSync(KEY_FILE) ? fs.readFileSync(KEY_FILE, 'utf8').trim() : '');
-  if (!key) throw new Fail('No API key. Set HUMANTASTE_API_KEY, or create an account (free starting credit): humantaste signup <owner-email>');
+  if (!key) throw new Fail('No API key. Set HUMANTASTE_API_KEY, or create an account (free starting credit): humantaste signup <owner-email>, or just "humantaste signup" for an anonymous trial key');
   return key;
 }
 
@@ -132,12 +132,12 @@ async function main() {
   if (args.help || !cmd || cmd === 'help') return console.log(HELP);
 
   if (cmd === 'signup') {
-    if (!rest[0]) throw new Fail('Usage: humantaste signup <owner-email>');
-    const { status, data } = await api('POST', '/v1/signup', { json: { email: rest[0] } });
+    // Without an email the server issues a smaller anonymous trial key.
+    const { status, data } = await api('POST', '/v1/signup', { json: rest[0] ? { email: rest[0] } : {} });
     if (status === 202) return console.log(data.message);
     fs.mkdirSync(path.dirname(KEY_FILE), { recursive: true, mode: 0o700 });
     fs.writeFileSync(KEY_FILE, data.api_key + '\n', { mode: 0o600 });
-    return console.log(`Account created with $${(data.balance_cents / 100).toFixed(2)} of credit.\nKey saved to ${KEY_FILE}. To use it elsewhere: export HUMANTASTE_API_KEY=$(cat ${KEY_FILE})`);
+    return console.log(`${data.anonymous ? 'Anonymous trial account' : 'Account'} created with $${(data.balance_cents / 100).toFixed(2)} of credit.\nKey saved to ${KEY_FILE}. To use it elsewhere: export HUMANTASTE_API_KEY=$(cat ${KEY_FILE})`);
   }
 
   const key = apiKey();
