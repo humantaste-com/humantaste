@@ -37,6 +37,8 @@ The plugin bundles the MCP server and the skill. It also adds a short standing i
 
 Remote MCP server (Streamable HTTP): `https://humantaste.com/mcp`
 
+Clients that support OAuth (Claude, ChatGPT, Claude Code) can add that URL with no key: you sign in with a code sent to your email and approve the connection. Agents with nobody at the keyboard use an API key instead:
+
 ```bash
 claude mcp add --transport http humantaste https://humantaste.com/mcp \
   --header "Authorization: Bearer $HUMANTASTE_API_KEY"

@@ -8,7 +8,7 @@
     "url": "https://github.com/humantaste-com/humantaste",
     "source": "github"
   },
-  "version": "0.2.0",
+  "version": "0.4.0",
   "remotes": [
     {
       "type": "streamable-http",
@@ -16,10 +16,19 @@
       "headers": [
         {
           "name": "X-API-Key",
-          "description": "HumanTaste API key. Get one with free starting credit: POST https://humantaste.com/v1/signup with {\"email\": \"you@example.com\"}",
-          "isRequired": true,
+          "description": "Optional. Leave empty to sign in with OAuth instead. HumanTaste API key for unattended agents: POST https://humantaste.com/v1/signup with {\"email\": \"you@example.com\"} returns one with free starting credit.",
+          "isRequired": false,
           "isSecret": true
         }
+      ]
+    }
+  ],
+  "icons": [
+    {
+      "src": "https://humantaste.com/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "1024x1024"
       ]
     }
   ]
