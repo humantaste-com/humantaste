@@ -57,6 +57,7 @@ claude mcp add --transport http humantaste https://humantaste.com/mcp \
 | `compare_with_human` | Shows options `a` and `b` to a human, returns `A`, `B` or `tie` with a reason |
 | `rate_with_human` | Shows one `item` to a human, returns a 1-5 score with feedback |
 | `get_human_feedback` | Returns the status and result of a task |
+| `report_outcome` | Tells HumanTaste whether your user agreed with the answer; reviewers are scored on it |
 | `get_account` | Returns the credit balance and prices |
 
 ## Use it from the terminal (CLI)

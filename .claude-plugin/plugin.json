@@ -1,6 +1,6 @@
 {
   "name": "humantaste",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Ask a verified human to rate your work or pick the better of two options (text, image, video, audio), instead of interrupting your user.",
   "author": {
     "name": "HumanTaste",

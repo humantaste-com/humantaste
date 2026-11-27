@@ -14,6 +14,7 @@ Usage
   humantaste compare <A> <B> -q "Which one is better for ...?"
   humantaste rate <ITEM> -q "Is this good enough to ...?"
   humantaste get <task_id>
+  humantaste feedback <task_id> agree|disagree [-c "what your user said"]
   humantaste balance
   humantaste signup [owner-email]     without an email: a small anonymous trial key
 
@@ -24,7 +25,7 @@ Usage
 
 Options
   -q, --question <text>   what the human should judge (required for compare and rate)
-  -c, --context <text>    audience, goal, constraints
+  -c, --context <text>    audience, goal, constraints (with feedback: what your user said)
   -w, --wait <seconds>    how long to wait for the answer (default 50, 0 to return at once)
 
 A person answers in minutes to hours. If the status is still "pending", carry on
@@ -148,6 +149,11 @@ async function main() {
   if (cmd === 'get') {
     if (!rest[0]) throw new Fail('Usage: humantaste get <task_id>');
     return show(await poll(key, rest[0], waitSeconds(args.wait ?? 0)));
+  }
+  if (cmd === 'feedback') {
+    if (!rest[0] || !['agree', 'disagree'].includes(rest[1])) throw new Fail('Usage: humantaste feedback <task_id> agree|disagree [-c "what your user said"]');
+    const { data } = await api('POST', `/v1/tasks/${encodeURIComponent(rest[0])}/feedback`, { key, json: { agreed: rest[1] === 'agree', comment: args.context } });
+    return console.log(JSON.stringify({ task_id: data.id, recorded: true, feedback: data.feedback }, null, 2));
   }
   if (cmd === 'compare' || cmd === 'rate') {
     const want = cmd === 'compare' ? 2 : 1;

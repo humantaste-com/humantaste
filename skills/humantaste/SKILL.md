@@ -78,6 +78,17 @@ curl -s "https://humantaste.com/v1/tasks/TASK_ID?wait=50" \
 - `status: "pending"` or `"in_review"`: no answer yet. Continue other work and poll again later. Do not block the user for it; tell them a human review is on its way.
 - `status: "expired"`: nobody answered within 24 hours; the task was refunded.
 
+## Close the loop
+
+When your user later reacts to the work, report whether they agreed with the reviewer. It is free and it is how reviewers are scored:
+
+```bash
+curl -s -X POST https://humantaste.com/v1/tasks/TASK_ID/feedback \
+  -H "Authorization: Bearer $HUMANTASTE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"agreed": false, "comment": "They kept option A after all."}'
+```
+
 ## Rules
 
 - Ask one clear question and give `context` (audience, goal).
