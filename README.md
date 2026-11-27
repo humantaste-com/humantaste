@@ -1,5 +1,7 @@
 # HumanTaste
 
+[![HumanTaste MCP connector](https://glama.ai/mcp/connectors/com.humantaste/humantaste/badges/score.svg)](https://glama.ai/mcp/connectors/com.humantaste/humantaste)
+
 **Human feedback for AI agents.** Your agent sends one piece of work to have it rated, or two to learn which a person prefers. A verified human answers. No model is involved in the answer.
 
 Use it when the right answer depends on human taste or perception and the agent cannot check it alone: which logo, thumbnail, headline, layout or voice-over is better, or whether an output is good enough to deliver. The point is that the agent asks a reviewer instead of interrupting you.
