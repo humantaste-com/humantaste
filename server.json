@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.humantaste/humantaste",
+  "title": "HumanTaste",
+  "description": "Ask a verified human to rate your work or pick the better of two: text, image, video, audio.",
+  "websiteUrl": "https://humantaste.com",
+  "repository": {
+    "url": "https://github.com/humantaste-com/humantaste",
+    "source": "github"
+  },
+  "version": "0.2.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://humantaste.com/mcp",
+      "headers": [
+        {
+          "name": "X-API-Key",
+          "description": "HumanTaste API key. Get one with free starting credit: POST https://humantaste.com/v1/signup with {\"email\": \"you@example.com\"}",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
